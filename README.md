@@ -1,4 +1,4 @@
-# Project 2: Sleep Architecture and Memory Consolidation
+# Sleep Architecture and Memory Consolidation
 ## Individual Differences in the SWS-REM Temporal Gradient and Spectral Evidence for Representational Reorganization During REM Sleep
 
 [![Paper Preprint](https://img.shields.io/badge/Zenodo-Paper%20Preprint-87CEEB?logo=zenodo)](https://doi.org/10.5281/zenodo.20857850)
@@ -14,16 +14,6 @@
 This project uses the Sleep-EDF Expanded Cassette (SC) sub-study, a publicly available polysomnographic dataset from PhysioNet containing overnight recordings from healthy adults, to characterize the between-subject distributional structure of the within-night slow-wave sleep (SWS) to REM temporal gradient, and to test whether the oscillatory spectral signatures of waking affective valence processing persist into the sleep state theorized to consolidate emotional memories.
 
 The pipeline maps Rechtschaffen-Kales annotations to the five-class AASM system and extracts 47 features per 30-second epoch from EEG (Fpz-Cz and Pz-Oz), horizontal EOG, and submental EMG. Features span six frequency bands (delta 0.5-4 Hz, theta 4-8 Hz, alpha 8-13 Hz, sigma 11-16 Hz, beta 13-30 Hz, gamma 30-40 Hz), time-domain statistics, spindle and slow oscillation proxies, and EOG/EMG markers. An SVM classifier (RBF kernel, class-weight balanced, leave-one-subject-out cross-validation) converts per-subject recordings into predicted hypnogram sequences. Permutation importance computed in a one-vs-rest setup identifies which spectral bands drive each stage's discriminability. The REM importance profile then compares directly against Project 1's waking affective valence importance profile, using the same frequency bands, as a test of oscillatory continuity across states.
-
----
-
-## Scientific Motivation
-
-The mean-level sleep architecture pattern (SWS dominating early cycles, REM lengthening across later cycles) appears consistently across decades of polysomnographic research. What does not appear in that literature is the between-subject distributional structure of that gradient at a scale sufficient to ask whether individual deviations from the mean are random or organized. If organized, those deviations carry theoretical information about what drives the gradient in the first place.
-
-Two frameworks compete to explain it. The two-stage hippocampal-neocortical model predicts SWS declines as hippocampal-to-neocortical memory transfer completes across cycles, with more early SWS predicting more subsequent REM expansion as the hippocampal load discharges. The synaptic homeostasis hypothesis (SHY) predicts SWS decline tracks homeostatic discharge of synaptic potentiation accumulated during prior waking, driven by slow-wave amplitude rather than cycle count or memory content. These predictions overlap at the group level but diverge in individual subjects, especially those with non-monotonic or near-absent SWS. Between-subject variability in the gradient offers a test case neither framework has faced at sufficient sample scale.
-
-Project 1 (Khare 2026) established that beta and gamma are the only frequency bands to formally exceed matched null distributions for cross-subject valence classification in waking EEG. REM sleep is the stage most consistently linked to emotional memory processing. If consolidation involves reactivating waking affective circuits, the spectral geometry of REM discrimination should resemble that of waking valence classification. If consolidation transforms the representation instead, the two profiles should diverge. Project 2 tests that cross-domain correspondence directly, using importance computed from the same frequency bands as Project 1.
 
 ---
 
@@ -180,7 +170,3 @@ https://doi.org/10.5281/zenodo.20857850
 ```
 
 ---
-
-## Part of a Larger Research Arc
-
-This is Project 2 of a five-project research portfolio at the intersection of computational neuroscience, cognitive science, and AI. Project 1 (Khare 2026, [https://doi.org/10.5281/zenodo.20108739](https://doi.org/10.5281/zenodo.20108739)) established the empirical foundation for what waking affective state looks like at the neural signal level, identifying beta and gamma as the only cross-subject stable spectral signatures of valence. Project 2 tests whether those signatures persist into the sleep state theorized to consolidate emotional memories and uses the same EEG frequency bands and importance methodology to make the cross-domain comparison direct. The finding (they do not persist) constrains reactivation-fidelity accounts of sleep-dependent emotional memory processing and motivates a representational reorganization framing for subsequent work in the arc.
