@@ -1,10 +1,10 @@
 # Individual Differences in Sleep Architecture Among Healthy Adults
 ## The Slow Wave to REM Gradient and a Spectral Comparison of REM Sleep With Waking Valence
 
-[![Paper Preprint](https://img.shields.io/badge/Zenodo-Paper%20Preprint-87CEEB?logo=zenodo)](https://doi.org/10.5281/zenodo.25062735)
+[![Paper Preprint](https://img.shields.io/badge/Zenodo-Paper%20Preprint%20v2-87CEEB?logo=zenodo)](https://doi.org/10.5281/zenodo.25062735)
 
 
-> **Figures note.** The scatter and SWS trajectory plots in `paper/figures/` are the original images with the old working titles cropped off. The importance heatmap, the group hypnogram and the early and late REM importance plot were redrawn at print size from values read off the earlier figures, because the raw results were not available at that step. Patch 6 in `notebooks/07.5_fix.ipynb` regenerates all five from `data/results`.
+**Version 2.** This README and the paper describe the second release of this project (Zenodo v2). The first release (v1) is linked under Paper. See Version 2 notes below for what changed.
 
 ---
 
@@ -29,9 +29,23 @@ Shlok Khare, UC Davis, 2026.
 
 Source: `paper/paper.tex` (compiled to `paper/paper.pdf`).
 
-Current version (v2): [https://doi.org/10.5281/zenodo.25062735](https://doi.org/10.5281/zenodo.25062735)
+Version 2 (this release): [https://doi.org/10.5281/zenodo.25062735](https://doi.org/10.5281/zenodo.25062735)
 
-Earlier version: [https://doi.org/10.5281/zenodo.20857850](https://doi.org/10.5281/zenodo.20857850)
+Version 1 (earlier release, superseded): [https://doi.org/10.5281/zenodo.20857850](https://doi.org/10.5281/zenodo.20857850)
+
+---
+
+## Version 2 Notes
+
+**What changed from v1.** The paper was rewritten and its claims were narrowed to what the data support.
+- Title and abstract were rewritten, and mechanism language (representational reorganization, the synaptic homeostasis constraint) was removed.
+- The cohort description was corrected: healthy adults aged 25 to 101 with recordings of about 20 hours, 78 people, 2 without a first night (SC36, SC52) and 7 dropped for too few clean epochs, leaving N = 69.
+- The epoch construction is now stated as the code does it (one 30 second epoch at each hypnogram segment onset), so shares count segments, positions are not clock time, and time based norms were removed.
+- The lead result is now the modest SWS to REM association (r = .35, p = .003), with the r = .77 value explained as partly built in and the artifact free check (r = .23, p = .056) reported.
+- The REM theta and waking valence comparison is descriptive only (in sample importance, no statistics), and the companion study result is reported as it now stands.
+- Method details were matched to the code, two reference errors were fixed (Chauvette DOI, Phan author list), the main text keeps 3 figures and the supplement holds the rest, and the title now reads "Among Healthy Adults".
+
+**Possible mishaps.** The notebooks were not re-run for v2, so the repo holds the v1 outputs plus the notebook edits, and a re-run may give slightly different numbers or plots. The scatter and SWS trajectory plots in `paper/figures/` are the original images with the old working titles cropped off. The importance heatmap, the group hypnogram and the early and late REM importance plot were redrawn at print size from values read off the earlier figures, because the raw results were not available at that step. Patch 6 in `notebooks/07.5_fix.ipynb` regenerates all five from `data/results`. Every number in the paper comes from the analysis outputs, not from the redrawn figures.
 
 ---
 
@@ -79,7 +93,7 @@ cnsp-sleep/
 ├── paper/
 │   ├── paper.tex                 # Current paper (APA 7 layout)
 │   ├── paper.pdf                 # Compiled paper
-│   └── figures/                  # Figures used in the paper (see Figures note at the top)
+│   └── figures/                  # Figures used in the paper (see Version 2 notes)
 ├── notebooks/
 │   ├── 01_data.ipynb             # Data loading, R&K to AASM mapping, EDA
 │   ├── 02_feature.ipynb          # Feature extraction across 47 features and 4 channels
@@ -180,7 +194,6 @@ If you use this code or build on this work, please cite:
 
 ```
 Khare, S. (2026). Individual Differences in Sleep Architecture Among Healthy Adults:
-The Slow Wave to REM Gradient and a Spectral Comparison of REM Sleep With Waking Valence.
-University of California, Davis.
-https://doi.org/10.5281/zenodo.25062735
+The Slow Wave to REM Gradient and a Spectral Comparison of REM Sleep With Waking Valence
+(Version 2). Zenodo. https://doi.org/10.5281/zenodo.25062735
 ```
