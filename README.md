@@ -1,7 +1,10 @@
-# Sleep Architecture and Memory Consolidation
-## Individual Differences in the SWS-REM Temporal Gradient and Spectral Evidence for Representational Reorganization During REM Sleep
+# Individual Differences in Sleep Architecture Among Healthy Adults
+## The Slow Wave to REM Gradient and a Spectral Comparison of REM Sleep With Waking Valence
 
-[![Paper Preprint](https://img.shields.io/badge/Zenodo-Paper%20Preprint-87CEEB?logo=zenodo)](https://doi.org/10.5281/zenodo.20857850)
+[![Paper Preprint](https://img.shields.io/badge/Zenodo-Paper%20Preprint-87CEEB?logo=zenodo)](https://doi.org/10.5281/zenodo.25062735)
+
+
+> **Figures note.** The scatter and SWS trajectory plots in `paper/figures/` are the original images with the old working titles cropped off. The importance heatmap, the group hypnogram and the early and late REM importance plot were redrawn at print size from values read off the earlier figures, because the raw results were not available at that step. Patch 6 in `notebooks/07.5_fix.ipynb` regenerates all five from `data/results`.
 
 ---
 
@@ -11,31 +14,38 @@
 
 ## What This Project Is
 
-This project uses the Sleep-EDF Expanded Cassette (SC) sub-study, a publicly available polysomnographic dataset from PhysioNet containing overnight recordings from healthy adults, to characterize the between-subject distributional structure of the within-night slow-wave sleep (SWS) to REM temporal gradient, and to test whether the oscillatory spectral signatures of waking affective valence processing persist into the sleep state theorized to consolidate emotional memories.
+This project uses the Sleep EDF Expanded Cassette (SC) study, a public polysomnography dataset from PhysioNet with home recordings of healthy adults aged 25 to 101, to describe how the shift from slow wave sleep (SWS) early in a recording to REM sleep later in a recording differs between people, and to compare the frequency bands a stage classifier uses for REM with the bands that carried a weak valence signal in waking EEG. Healthy adult results are meant as a baseline for later work on clinical and developmental groups such as insomnia, depression, and aging. The project draws no clinical conclusion.
 
-The pipeline maps Rechtschaffen-Kales annotations to the five-class AASM system and extracts 47 features per 30-second epoch from EEG (Fpz-Cz and Pz-Oz), horizontal EOG, and submental EMG. Features span six frequency bands (delta 0.5-4 Hz, theta 4-8 Hz, alpha 8-13 Hz, sigma 11-16 Hz, beta 13-30 Hz, gamma 30-40 Hz), time-domain statistics, spindle and slow oscillation proxies, and EOG/EMG markers. An SVM classifier (RBF kernel, class-weight balanced, leave-one-subject-out cross-validation) converts per-subject recordings into predicted hypnogram sequences. Permutation importance computed in a one-vs-rest setup identifies which spectral bands drive each stage's discriminability. The REM importance profile then compares directly against Project 1's waking affective valence importance profile, using the same frequency bands, as a test of oscillatory continuity across states.
+The pipeline maps Rechtschaffen and Kales annotations to the five class AASM system and extracts 47 features per 30 second epoch from EEG (Fpz Cz and Pz Oz), horizontal EOG, and submental EMG. Features span six frequency bands (delta 0.5 to 4 Hz, theta 4 to 8 Hz, alpha 8 to 13 Hz, sigma 11 to 16 Hz, beta 13 to 30 Hz, gamma 30 to 40 Hz), a slow oscillation band (0.5 to 1 Hz), time domain statistics, and EOG and EMG markers. An SVM classifier (RBF kernel, balanced class weights, leave one subject out cross validation) produces predicted stage sequences. Permutation importance in a one versus rest setup shows which bands the fitted model uses for each stage. The REM importance profile is then compared, descriptively, with single band accuracies from the companion waking study (Khare, 2026).
+
+One property of the pipeline shapes every result. The code cuts one 30 second epoch at the onset of each scored hypnogram segment and does not use segment durations. Stage shares therefore count segments and not minutes, and "first half" and "second half" mean position in the sampled sequence and not clock time. Recomputing with every 30 second epoch of each recording would test whether the findings hold in time.
 
 ---
 
 ## Paper
 
-**Sleep Architecture and Memory Consolidation in Healthy Adults: Individual Differences in the SWS-REM Temporal Gradient and Spectral Evidence for Representational Reorganization During REM Sleep**
+**Individual Differences in Sleep Architecture Among Healthy Adults: The Slow Wave to REM Gradient and a Spectral Comparison of REM Sleep With Waking Valence**
 Shlok Khare, UC Davis, 2026.
 
-Published: [https://doi.org/10.5281/zenodo.20857850](https://doi.org/10.5281/zenodo.20857850)
+Source: `paper/paper.tex` (compiled to `paper/paper.pdf`).
+
+Current version (v2): [https://doi.org/10.5281/zenodo.25062735](https://doi.org/10.5281/zenodo.25062735)
+
+Earlier version: [https://doi.org/10.5281/zenodo.20857850](https://doi.org/10.5281/zenodo.20857850)
 
 ---
 
 ## Dataset
 
-**Sleep-EDF Expanded (sleep-edfx)**
+**Sleep EDF Expanded (sleep-edfx)**
 - Source: [physionet.org/content/sleep-edfx](https://physionet.org/content/sleep-edfx/) (free via PhysioNet)
-- Format: EDF PSG and hypnogram files, Cassette (SC) sub-study
-- 78 subjects aged 25-34, home ambulatory cassette recordings, recording windows approximately 24 to 150 minutes
-- Signals: EEG Fpz-Cz, EEG Pz-Oz, horizontal EOG, submental EMG
-- Annotations: Rechtschaffen and Kales (1968), mapped to five-class AASM (Wake, N1, N2, N3, REM)
-- Final analytic sample: N=69 (SC36 excluded for missing night-1 recording; SC06, SC08, SC27, SC34, SC43, SC72, SC82 excluded for fewer than 60 clean epochs)
-- 6,452 clean epochs across 47 features after artifact rejection (150 µV peak-to-peak threshold)
+- Format: EDF PSG and hypnogram files, Cassette (SC) study
+- 78 healthy people aged 25 to 101 who took no sleep related medication, with home recordings of about 20 hours (two nights each)
+- Signals: EEG Fpz Cz, EEG Pz Oz, horizontal EOG, submental EMG
+- Annotations: Rechtschaffen and Kales (1968), mapped to five class AASM (Wake, N1, N2, N3, REM)
+- Final analytic sample: N=69 (SC36 and SC52 have no night 1 recording, leaving 76 first night recordings; SC06, SC08, SC27, SC34, SC43, SC72, SC82 excluded for fewer than 60 clean epochs)
+- 6,452 clean epochs across 47 features after artifact rejection (150 µV peak to peak threshold)
+- Age was not kept in the pipeline and is not analyzed
 
 ```
 data/
@@ -60,12 +70,16 @@ cnsp-sleep/
 │   │   ├── loso_rf.npz           # RF LOSO per-fold results
 │   │   ├── importance.npz        # Per-stage permutation importance
 │   │   ├── cycle_metrics.csv     # Per-subject cycle detection output
-│   │   ├── temporal_metrics.csv  # Half-night SWS and REM proportions per subject
+│   │   ├── temporal_metrics.csv  # Half sequence SWS and REM proportions per subject
 │   │   ├── null_rf.npy           # RF permutation null distribution (100 permutations)
 │   │   ├── results_summary.json  # Aggregated classifier metrics
 │   │   └── predicted_hypnograms/ # Per-subject predicted and true label arrays
 │   └── metadata.csv              # Subject-level epoch and artifact counts
-├── figures/                      # All paper figures (17 total, 300 dpi)
+├── figures/                      # Working figures from the notebooks
+├── paper/
+│   ├── paper.tex                 # Current paper (APA 7 layout)
+│   ├── paper.pdf                 # Compiled paper
+│   └── figures/                  # Figures used in the paper (see Figures note at the top)
 ├── notebooks/
 │   ├── 01_data.ipynb             # Data loading, R&K to AASM mapping, EDA
 │   ├── 02_feature.ipynb          # Feature extraction across 47 features and 4 channels
@@ -74,7 +88,7 @@ cnsp-sleep/
 │   ├── 05_results.ipynb          # Results compilation and figure generation
 │   ├── 06_extra.ipynb            # ST sub-study comparison and supplementary analyses
 │   ├── 07_fix.ipynb              # Post-review computational corrections (8 fixes)
-│   └── 07.5_fix.ipynb            # Additional patches including scatter regeneration
+│   └── 07.5_fix.ipynb            # Additional patches including scatter regeneration and clean, print sized paper figures (Patch 6)
 ├── src/
 │   ├── cycle_detect.py           # NREM-REM cycle state machine parser
 │   ├── features.py               # Welch PSD, band power, time-domain, EOG/EMG extraction
@@ -88,19 +102,15 @@ cnsp-sleep/
 
 ## Research Questions
 
-Three research questions organized the analysis. Each is listed with its conclusion.
+Two questions organized the analysis. Each is listed with its answer.
 
-**RQ1:** What is the distributional structure of the within-night SWS-REM temporal gradient in 69 healthy adults, and do individual deviations from the mean half-night contrast show organized patterns with respect to first-half SWS proportion and subsequent REM expansion?
+**Question 1:** Is the within sequence gradient from SWS to REM consistent between people, and do people with more SWS early show more REM growth later?
 
-*Positive individual-differences finding. First-half SWS proportion predicts both SWS decline magnitude (r=0.770, p=1.03e-14; note algebraic dependency between predictor and composite outcome) and subsequent REM expansion (r=0.351, p=0.003; clean cross-stage cross-period pair). The gradient is directionally present in 84% of individuals (58/69 for SWS decline, 55/69 for REM increase). The SWS-REM gradient is individually structured, not a statistical average that obscures random heterogeneity.*
+*The gradient appeared in most people. SWS fell and REM rose from the first half to the second half of the sampled sequence in 58 of 69 and 55 of 69 people. First half SWS correlated modestly with REM rise (r=.35, p=.003, about 12% of variance), and the link weakened on artifact free epochs (r=.23, p=.056). It counts as unsettled. Eleven people showed no SWS decline and began with little SWS. The data cannot say why, and no claim about synaptic homeostasis is made.*
 
-**RQ2:** Do beta and gamma band features show elevated importance for REM stage discrimination relative to other sleep stages and relative to the waking affective valence importance profile from Project 1, and does this importance vary between early-night and late-night REM?
+**Question 2:** Which frequency bands does the stage classifier rely on for REM, and how does that compare with the waking valence result?
 
-*Positive directional finding under a representational reorganization framing. Spectral geometries are fully inverted across states. Theta dominates REM discrimination (importance 0.063 vs. 0.002 for beta). Beta and gamma dominate waking valence classification (both p=0.010 in Khare 2026). Beta and gamma combined importance is higher in early REM (0.01487) than late REM (0.01170), inconsistent with the prediction that late-night REM is the primary stage of high-frequency affective consolidation. Sleep consolidation operates in a spectrally distinct mode from waking affective encoding.*
-
-**RQ3:** Do the empirical macrostructural descriptors differentiate the quantitative predictions of the two-stage hippocampal-neocortical model from those of the synaptic homeostasis hypothesis, and does the between-subject variability structure favor one framework?
-
-*Two separate arguments targeting two different theories. (A) SHY constraint: 11/69 subjects (15.9%) show non-declining SWS with near-absent N3 throughout the recording (first-half SWS 0.063 vs. 0.321 in declining subjects, Mann-Whitney p<0.0001). SHY's homeostatic non-discharge account requires meaningful first-cycle SWS accumulation to explain a flat trajectory. These subjects had near-zero SWS from the outset, so the mechanism has nothing to discharge. (B) Two-stage directional: r=0.351 between first-half SWS and subsequent REM expansion is directionally consistent with the two-stage model's prediction that hippocampal transfer during SWS creates conditions for subsequent REM consolidation. No behavioral memory data are available to confirm the causal chain.*
+*Theta led REM importance by an order of magnitude (.063 against .002 for beta), as expected because theta helps define REM in standard scoring. Beta and gamma had low importance for REM, and they were the bands with a weak valence signal in the companion study. The two analyses rank different quantities and carry no statistics, so the comparison is suggestive at most.*
 
 ---
 
@@ -110,36 +120,42 @@ Three research questions organized the analysis. Each is listed with its conclus
 
 | Stage | F1 | Recall | Precision |
 |-------|-----|--------|-----------|
-| Wake  | 0.549 | 0.700 | 0.452 |
-| N1    | 0.536 | 0.457 | 0.648 |
-| N2    | 0.648 | 0.581 | 0.734 |
-| N3    | 0.737 | 0.904 | 0.622 |
-| REM   | 0.496 | 0.628 | 0.409 |
-| **Macro F1** | **0.593** | | |
-| **Kappa**    | **0.486** | | |
+| Wake  | .549 | .700 | .452 |
+| N1    | .536 | .457 | .648 |
+| N2    | .648 | .581 | .734 |
+| N3    | .737 | .904 | .622 |
+| REM   | .496 | .628 | .409 |
+| **Macro F1** | **.593** | | |
+| **Kappa**    | **.486** | | |
 
-RF LOSO: macro-F1 0.559, kappa 0.483. RF permutation null: observed 0.559, null 95th percentile 0.167, p<0.001. Literature benchmarks: DeepSleepNet ~0.769, XSleepNet ~0.780 (both within-subject CV; the gap reflects LOSO strictness, not a pipeline deficit). The classifier serves as the analytical instrument for macrostructural and spectral analyses, not as a contribution to the staging literature.
+RF LOSO: macro F1 .559, kappa .483. RF permutation null: observed .559 above all 100 permuted runs (null 95th percentile .167, p < .01). A classifier that predicts from class frequencies scored macro F1 .104. Published deep learning stagers (DeepSleepNet, XSleepNet) use full sequences of epochs and are not comparable with this pipeline. The classifier serves as the instrument for the half sequence and spectral analyses. Its labels are not expert scoring, so stage errors enter every downstream number.
 
-### Band Importance: REM vs. Waking Valence (Project 1)
+### Band Importance: REM and Waking Valence (Khare, 2026)
 
-| Band  | REM importance | P1 valence accuracy | P1 null decision     |
-|-------|----------------|---------------------|----------------------|
-| Theta | 0.06282        | 0.495               | fail to reject H0    |
-| Gamma | 0.00327        | 0.543 (p=0.010)     | reject H0            |
-| Beta  | 0.00214        | 0.537 (p=0.010)     | reject H0            |
-| Alpha | 0.00183        | 0.504               | fail to reject H0    |
+| Band  | REM importance | Waking valence accuracy |
+|-------|----------------|-------------------------|
+| Delta | .0136 | not tested |
+| Theta | .0628 | .495 |
+| Alpha | .0018 | .504 |
+| Sigma | .0123 | not tested |
+| Beta  | .0021 | .537 |
+| Gamma | .0033 | .543 |
+
+REM importance is the mean drop in REM F1 when a band's features are shuffled (SVM fitted on all 69 people, in sample, no statistics). Valence accuracy comes from single band classifiers for unseen people in the companion study, where beta and gamma reached permutation p = .015 each, which did not survive correction across 12 tests (adjusted p = .090). Gamma here is 30 to 40 Hz and in the companion study 30 to 45 Hz.
 
 ### Primary Findings
 
-**Finding 1 (RQ1, formally established):** First-half SWS proportion predicts subsequent REM expansion (r=0.351, p=0.003), demonstrating that the SWS-REM gradient is individually structured, not an averaging artifact. The directional pattern holds in 79.7% of individuals for REM increase (55/69).
+**Finding 1 (gradient):** SWS fell from .280 to .123 (W = 1880, p < .001) and REM rose from .042 to .093 (W = 186, p < .001) between the first and second half of the sampled sequence. SWS fell in 58 of 69 people (84.1%) and REM rose in 55 of 69 (79.7%).
 
-**Finding 2 (RQ2, positive directional):** Spectral geometries are fully inverted across waking and sleep states. Theta dominates REM discrimination by an order of magnitude. Beta and gamma, the only bands to formally exceed their waking valence null distributions in Project 1, are the weakest REM discriminators. Sleep consolidation does not preserve the waking spectral architecture of affective encoding. This supports representational reorganization over reactivation-fidelity accounts.
+**Finding 2 (modest association):** First half SWS predicted REM rise (r=.35, p=.003, about 12% of variance). On artifact free epochs the link was weaker (r=.23, p=.056). First half SWS also correlated with SWS decline (r=.77), but the decline measure contains first half SWS, so that value is partly built in.
 
-**Finding 3 (RQ2, temporal):** Beta and gamma combined importance is higher in early REM (0.01487) than late REM (0.01170). Theta importance also declines from early to late REM (0.079 vs. 0.054). Delta importance increases in late REM (ratio 2.03), consistent with slow-wave infiltration into second-half REM. The spectral data do not support the prediction that late-night REM is the primary locus of high-frequency emotional consolidation.
+**Finding 3 (REM spectrum):** Theta power led REM importance, as scoring rules make likely. Beta and gamma had low importance. The comparison with waking valence is suggestive at most.
 
-**Finding 4 (RQ3 SHY constraint):** The 11 non-decreasing SWS subjects show near-absent N3 throughout the recording window (first-half SWS 0.063 vs. 0.321 in declining subjects, p<0.0001). SHY's homeostatic non-discharge account cannot apply to subjects who never accumulate meaningful SWS load to begin with.
+**Finding 4 (early and late REM):** Beta and gamma combined importance was .0149 in the first half and .0117 in the second half, and theta importance was .079 against .054, based on 214 early and 377 late REM epochs. Values are in sample and carry no statistics.
 
-**Finding 5 (RQ3 two-stage directional):** r=0.351 between first-half SWS and subsequent REM expansion is directionally consistent with the two-stage model's prediction that hippocampal transfer during SWS creates conditions for subsequent REM consolidation. No behavioral memory data confirm the causal chain. This argument and the SHY argument above use different results and target different theories. They do not mutually reinforce.
+**Finding 5 (no SWS decline):** Eleven people (15.9%) showed no SWS decline, with first half SWS of .063 against .321 in the 58 people whose SWS fell (Mann Whitney U = 64, p < .001). Older age, sampling at segment starts, and ordinary variation between people are all possible explanations.
+
+**Limits:** Stage labels come from a classifier (macro F1 .593, kappa .486, REM F1 .496). Epochs sample the start of each scored segment, so first REM latency (18.5 minutes, SD = 11.8) and the halves are not clock time and cannot be compared with clinical norms. The REM rise result depends on keeping artifact flagged epochs, because 62.9% of N3 epochs carried a flag. Age (25 to 101) was not analyzed. Each person contributes one night. The data hold no memory measure, so no result speaks to memory consolidation.
 
 ---
 
@@ -163,10 +179,8 @@ jupyter
 If you use this code or build on this work, please cite:
 
 ```
-Khare, S. (2026). Sleep Architecture and Memory Consolidation in Healthy Adults:
-Individual Differences in the SWS-REM Temporal Gradient and Spectral Evidence
-for Representational Reorganization During REM Sleep. University of California, Davis.
-https://doi.org/10.5281/zenodo.20857850
+Khare, S. (2026). Individual Differences in Sleep Architecture Among Healthy Adults:
+The Slow Wave to REM Gradient and a Spectral Comparison of REM Sleep With Waking Valence.
+University of California, Davis.
+https://doi.org/10.5281/zenodo.25062735
 ```
-
----
